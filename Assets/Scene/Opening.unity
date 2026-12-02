@@ -222,8 +222,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: -0.000002861, y: -84}
-  m_SizeDelta: {x: 234.3739, y: 129.629}
+  m_AnchoredPosition: {x: 58.912, y: -291}
+  m_SizeDelta: {x: 699.0408, y: 386.6299}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!225 &104424093
 CanvasGroup:
@@ -471,12 +471,9 @@ MonoBehaviour:
   logoWaitTime: 1
   downloadGroup: {fileID: 2113189827}
   barFill: {fileID: 1116274059}
-  progressBar: {fileID: 0}
-  runnerImage: {fileID: 0}
   percentText: {fileID: 1835135604}
   detailText: {fileID: 712729779}
   smoothSpeed: 0.5
-  mainMenuScene: MainMenu
 --- !u!1 &712729777
 GameObject:
   m_ObjectHideFlags: 0
@@ -511,8 +508,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -8.479995, y: -51}
-  m_SizeDelta: {x: 443.16, y: 50}
+  m_AnchoredPosition: {x: 58.912, y: -223}
+  m_SizeDelta: {x: 1626.7, y: 194.92}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &712729779
 MonoBehaviour:
@@ -561,8 +558,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 23.7
-  m_fontSizeBase: 23.7
+  m_fontSize: 97.8
+  m_fontSizeBase: 97.8
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -854,8 +851,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: 0, y: 75.336945}
-  m_SizeDelta: {x: -47, y: 91}
+  m_AnchoredPosition: {x: 58.912, y: 174.46}
+  m_SizeDelta: {x: -256.9111, y: 289.2492}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &946542749
 MonoBehaviour:
@@ -929,8 +926,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: -16.3684, y: 66.9397}
-  m_SizeDelta: {x: -106.35031, y: 74.2044}
+  m_AnchoredPosition: {x: 44.192993, y: 146.37463}
+  m_SizeDelta: {x: -362.4354, y: 233.0793}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1116274059
 MonoBehaviour:
@@ -957,7 +954,7 @@ MonoBehaviour:
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 0
-  m_FillAmount: 0
+  m_FillAmount: 1
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
@@ -1181,8 +1178,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 23.7
-  m_fontSizeBase: 23.7
+  m_fontSize: 97.8
+  m_fontSizeBase: 97.8
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -1220,7 +1217,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: -467.96954, y: 0, z: -619.9252, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0

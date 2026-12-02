@@ -95,7 +95,7 @@ public class FriendNPC : Identity, IInteractable
             GameManger.Instance.LoseExperience(wrongExp);
             if (QuestManager.Instance != null)
             {
-                QuestManager.Instance.ReportCorrectDelivery();
+                QuestManager.Instance.ReportWrongDelivery();
             }
             // ลบของออกจาก Inventory
             player.RemoveItem();

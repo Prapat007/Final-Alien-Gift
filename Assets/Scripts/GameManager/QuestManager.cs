@@ -8,12 +8,11 @@ public class QuestManager : MonoBehaviour
 
     [Header("Quest Settings")]
     [SerializeField] private int requiredDeliveries = 3;
-    [SerializeField] private string nextSceneName = "NextScene";
+    [SerializeField] private string nextSceneName = "EndingScene";
 
     private int completedDeliveries;
+    private int wrongDeliveryCount;
     private bool questFinished;
-
-    public int CompletedDeliveries => completedDeliveries;
 
     private void Awake()
     {
@@ -34,16 +33,45 @@ public class QuestManager : MonoBehaviour
 
         completedDeliveries++;
 
-        Debug.Log("ส่งของสำเร็จ: " + completedDeliveries +
+        Debug.Log("ส่งถูก: " + completedDeliveries +
                   " / " + requiredDeliveries);
 
         if (completedDeliveries >= requiredDeliveries)
         {
-            questFinished = true;
-
-            Debug.Log("ส่งของครบแล้ว! เปลี่ยน Scene");
-
-            SceneManager.LoadScene(nextSceneName);
+            FinishQuest();
         }
+    }
+
+    public void ReportWrongDelivery()
+    {
+        if (questFinished)
+            return;
+
+        wrongDeliveryCount++;
+
+        Debug.Log("ส่งผิดทั้งหมด: " + wrongDeliveryCount);
+    }
+
+    private void FinishQuest()
+    {
+        questFinished = true;
+
+        // คำนวณดาวจากจำนวนครั้งที่ส่งผิด
+        if (wrongDeliveryCount == 0)
+        {
+            QuestResult.stars = 3;
+        }
+        else if (wrongDeliveryCount <= 2)
+        {
+            QuestResult.stars = 2;
+        }
+        else
+        {
+            QuestResult.stars = 1;
+        }
+
+        Debug.Log("ได้รับดาว: " + QuestResult.stars);
+
+        SceneManager.LoadScene(nextSceneName);
     }
 }
