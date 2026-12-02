@@ -3,7 +3,8 @@ public enum EquipSlot
 {
     Flower,
     Fish,
-    Treasure
+    Treasure,
+    Mushroom
 
 }
 
