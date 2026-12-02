@@ -13350,7 +13350,7 @@ Transform:
   m_GameObject: {fileID: 1049860614}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 71.1, y: 9.36, z: 78.2}
+  m_LocalPosition: {x: 22.5, y: 9.36, z: 20.7}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -13399,6 +13399,7 @@ MonoBehaviour:
     m_Bits: 0
   digCheckRadius: 2
   mapPanel: {fileID: 1873413868}
+  QuestPanal: {fileID: 0}
 --- !u!143 &1049860617
 CharacterController:
   m_ObjectHideFlags: 0

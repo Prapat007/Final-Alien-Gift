@@ -1,14 +1,28 @@
 ﻿
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 using TMPro;
 
 public class QuestManager : MonoBehaviour
 {
     public static QuestManager Instance;
 
-    [Header("NPC Quest List")]
-    [SerializeField] private List<FriendNPC> npcList = new List<FriendNPC>();
+    [System.Serializable]
+    public class QuestObjective
+    {
+        public string npcID;
+        public string npcName;
+        public string itemName;
+
+        [HideInInspector]
+        public bool completed;
+    }
+
+    [Header("Quest Objectives")]
+    [SerializeField]
+    private List<QuestObjective> objectives
+        = new List<QuestObjective>();
 
     [Header("Quest UI")]
     [SerializeField] private GameObject questPanel;
@@ -17,7 +31,11 @@ public class QuestManager : MonoBehaviour
     [Header("Result UI")]
     [SerializeField] private GameObject resultPanel;
     [SerializeField] private TMP_Text resultText;
-    [SerializeField] private TMP_Text starText;
+
+    [Header("Star Images")]
+    [SerializeField] private Image[] starImages;
+    [SerializeField] private Sprite filledStar;
+    [SerializeField] private Sprite emptyStar;
 
     private int wrongDeliveryCount;
     private bool questFinished;
@@ -43,20 +61,49 @@ public class QuestManager : MonoBehaviour
             resultPanel.SetActive(false);
 
         UpdateQuestUI();
+        UpdateStarImages(0);
     }
 
-    public void ReportCorrectDelivery()
+    // เรียกเมื่อส่งของถูกต้อง
+    public void ReportCorrectDelivery(string npcID, string itemName)
     {
-        UpdateQuestUI();
-        CheckQuestComplete();
+        if (questFinished)
+            return;
+
+        foreach (QuestObjective objective in objectives)
+        {
+            if (objective.completed)
+                continue;
+
+            if (objective.npcID == npcID &&
+                objective.itemName == itemName)
+            {
+                objective.completed = true;
+
+                Debug.Log("Quest Complete: " + itemName);
+
+                UpdateQuestUI();
+                CheckQuestComplete();
+
+                return;
+            }
+        }
+
+        Debug.Log("ของชิ้นนี้ไม่ตรงกับเควส");
     }
 
+    // เรียกเมื่อส่งของผิดคนหรือผิดไอเทม
     public void ReportWrongDelivery()
     {
+        if (questFinished)
+            return;
+
         wrongDeliveryCount++;
-        UpdateQuestUI();
+
+        Debug.Log("Wrong Delivery: " + wrongDeliveryCount);
     }
 
+    // อัปเดตรายการเควสบน UI
     private void UpdateQuestUI()
     {
         if (questText == null)
@@ -64,36 +111,33 @@ public class QuestManager : MonoBehaviour
 
         questText.text = "QUEST: DELIVER GIFTS\n\n";
 
-        foreach (FriendNPC npc in npcList)
+        foreach (QuestObjective objective in objectives)
         {
-            if (npc == null)
-                continue;
-
-            string status = npc.IsCompleted ? "[DONE]" : "[ ]";
-
-            string itemName = "Unknown Item";
-
-            if (npc.RequiredItem != null)
-                itemName = npc.RequiredItem.itemName;
+            string status = objective.completed
+                ? "[DONE]"
+                : "[ ]";
 
             questText.text +=
                 status + " " +
-                itemName + " -> " +
-                npc.NPCName + "\n";
+                objective.itemName +
+                " -> " +
+                objective.npcName +
+                "\n";
         }
     }
 
+    // ตรวจว่าเควสทั้งหมดเสร็จหรือยัง
     private void CheckQuestComplete()
     {
         if (questFinished)
             return;
 
-        if (npcList.Count == 0)
+        if (objectives.Count == 0)
             return;
 
-        foreach (FriendNPC npc in npcList)
+        foreach (QuestObjective objective in objectives)
         {
-            if (npc == null || !npc.IsCompleted)
+            if (!objective.completed)
                 return;
         }
 
@@ -110,12 +154,12 @@ public class QuestManager : MonoBehaviour
         if (resultText != null)
             resultText.text = "QUEST COMPLETE!";
 
-        if (starText != null)
-            starText.text = GetStarsText(stars);
+        UpdateStarImages(stars);
 
         Debug.Log("Quest Complete! Stars: " + stars);
     }
 
+    // คำนวณคะแนนดาว
     private int CalculateStars()
     {
         if (wrongDeliveryCount == 0)
@@ -127,18 +171,25 @@ public class QuestManager : MonoBehaviour
         return 1;
     }
 
-    private string GetStarsText(int stars)
+    // เปลี่ยนรูปดาวตามคะแนน
+    private void UpdateStarImages(int stars)
     {
-        string result = "";
+        if (starImages == null)
+            return;
 
-        for (int i = 0; i < 3; i++)
+        for (int i = 0; i < starImages.Length; i++)
         {
-            if (i < stars)
-                result += "★ ";
-            else
-                result += "☆ ";
-        }
+            if (starImages[i] == null)
+                continue;
 
-        return result;
+            if (i < stars)
+            {
+                starImages[i].sprite = filledStar;
+            }
+            else
+            {
+                starImages[i].sprite = emptyStar;
+            }
+        }
     }
 }

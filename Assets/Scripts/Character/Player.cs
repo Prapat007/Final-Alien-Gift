@@ -51,7 +51,7 @@ public class Player : Character
     [SerializeField] private GameObject mapPanel;
     private bool mapOpen;
 
-    [SerializeField] private GameObject QuestPanal;
+    [SerializeField] private GameObject questPanal;
     private bool questOpen;
 
     protected override void Start()
@@ -467,5 +467,15 @@ public class Player : Character
         mapOpen = false;
     }
 
-   
+    public void OpenQuest()
+    {
+        questPanal.SetActive(true);
+        questOpen = true;
+    }
+
+    public void CloseQuest()
+    {
+        questPanal.SetActive(false);
+        questOpen = false;
+    }
 }
