@@ -42,6 +42,11 @@ public class Player : Character
     [SerializeField] private LayerMask waterLayer;
     [SerializeField] private float waterCheckRadius = 2f;
 
+    [Header("Digging System")]
+    [SerializeField] private DiggingSystem diggingSystem;
+    [SerializeField] private LayerMask diggableLayer;
+    [SerializeField] private float digCheckRadius = 2f;
+
     protected override void Start()
     {
         base.Start();
@@ -347,12 +352,17 @@ public class Player : Character
 
         return inventory.HasTool(equipment);
     }
+
     private void HandleToolInput()
     {
         if (Input.GetKeyDown(KeyCode.Q))
         {
             if (equippedItem == null)
                 return;
+
+            // =========================
+            // Fishing Rod
+            // =========================
 
             if (equippedItem.slot == ToolSlot.FishingRod)
             {
@@ -367,13 +377,41 @@ public class Player : Character
 
                 if (hits.Length > 0)
                 {
-                    fishingSystem.StartFishing(this);
+                    if (fishingSystem != null)
+                        fishingSystem.StartFishing(this);
                 }
                 else
                 {
                     Debug.Log("ต้องอยู่ใกล้น้ำก่อนถึงจะตกปลาได้!");
                 }
             }
+
+            // =========================
+            // Shovel
+            // =========================
+
+            else if (equippedItem.slot == ToolSlot.Shovel)
+            {
+                Collider[] hits = Physics.OverlapSphere(
+                    transform.position + transform.forward * 1.5f,
+                    digCheckRadius,
+                    diggableLayer,
+                    QueryTriggerInteraction.Collide
+                );
+
+                Debug.Log("Digging Spot Found: " + hits.Length);
+
+                if (hits.Length > 0)
+                {
+                    if (diggingSystem != null)
+                        diggingSystem.StartDigging(this, hits[0]);
+                }
+                else
+                {
+                    Debug.Log("ต้องอยู่ใกล้จุดขุดก่อน!");
+                }
+            }
         }
     }
+
 }

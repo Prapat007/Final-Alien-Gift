@@ -1,0 +1,69 @@
+
+using System.Collections;
+using UnityEngine;
+
+public class DiggingSystem : MonoBehaviour
+{
+    [Header("Digging")]
+    [SerializeField] private float diggingTime = 2f;
+
+    private bool isDigging;
+
+    public void StartDigging(Player player, Collider hit)
+    {
+        if (isDigging)
+            return;
+
+        if (player == null || hit == null)
+            return;
+
+        DiggableSpot spot = hit.GetComponentInParent<DiggableSpot>();
+
+        if (spot == null)
+        {
+            Debug.Log("®ÿ¥π’È‰¡Ë “¡“√∂¢ÿ¥‰¥È!");
+            return;
+        }
+
+        if (spot.IsDug)
+        {
+            Debug.Log("®ÿ¥π’È¢ÿ¥‰ª·≈È«!");
+            return;
+        }
+
+        StartCoroutine(DigCoroutine(player, spot));
+    }
+
+    private IEnumerator DigCoroutine(Player player, DiggableSpot spot)
+    {
+        isDigging = true;
+
+        Debug.Log("‡√‘Ë¡¢ÿ¥...");
+
+        yield return new WaitForSeconds(diggingTime);
+
+        EquipmentSO reward = spot.Reward;
+
+        if (reward != null)
+        {
+            bool collected = player.CollectGift(reward);
+
+            if (collected)
+            {
+                spot.MarkDug();
+                Debug.Log("¢ÿ¥‡®Õ: " + reward.itemName);
+            }
+            else
+            {
+                Debug.Log("Inventory ‡µÁ¡! ≈Õß¢ÿ¥Õ’°§√—Èß");
+            }
+        }
+        else
+        {
+            spot.MarkDug();
+            Debug.Log("¢ÿ¥‰¡Ëæ∫Õ–‰√!");
+        }
+
+        isDigging = false;
+    }
+}
