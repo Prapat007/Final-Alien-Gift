@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class FriendNPC : Identity, IInteractable
 {
+
     [SerializeField] private string friendID;
 
     private bool playerNearby = false;
@@ -13,6 +14,7 @@ public class FriendNPC : Identity, IInteractable
     [SerializeField] private int wrongExp = 20;
 
     private bool isCompleted;
+
     private void OnTriggerEnter(Collider other)
     {
         Player player = other.GetComponent<Player>();
