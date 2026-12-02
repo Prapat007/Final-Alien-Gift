@@ -30,6 +30,7 @@ public class FriendNPC : Identity, IInteractable
             return;
         }
 
+        // ตรวจสอบไอเทมที่กำลังถือ
         EquipmentSO item = player.CurrentItem;
 
         if (item == null)
@@ -38,10 +39,44 @@ public class FriendNPC : Identity, IInteractable
             return;
         }
 
-        // ตรวจว่าไอเทมส่งให้ NPC คนนี้หรือไม่
-        if (item.targetFriendID == friendID)
+        // ตรวจสอบว่าตั้งค่าไอเทมที่ NPC ต้องการหรือยัง
+        if (requiredItem == null)
         {
-            string deliveredItemName = item.itemName;
+            Debug.LogWarning(
+                "ยังไม่ได้ตั้ง Required Item ของ NPC: " + npcName
+            );
+            return;
+        }
+
+        // ตรวจว่าไอเทมตรงกับ NPC คนนี้หรือไม่
+        bool isCorrectItem =
+            item == requiredItem &&
+            item.targetFriendID == friendID;
+
+        if (isCorrectItem)
+        {
+            // ตรวจว่า QuestManager มีอยู่หรือไม่
+            if (QuestManager.Instance == null)
+            {
+                Debug.LogWarning("ไม่พบ QuestManager");
+                return;
+            }
+
+            // แจ้ง QuestManager พร้อมส่ง NPC ID และชื่อไอเทม
+            bool questAccepted =
+                QuestManager.Instance.ReportCorrectDelivery(
+                    friendID,
+                    item.itemName
+                );
+
+            // ถ้าไม่ตรงกับรายการเควส จะไม่ลบของ
+            if (!questAccepted)
+            {
+                Debug.LogWarning(
+                    "ไอเทมไม่ตรงกับ Quest Objective ของ " + npcName
+                );
+                return;
+            }
 
             // เพิ่ม EXP
             GameManger.Instance.GainExperience(item.rewardExp);
@@ -49,26 +84,20 @@ public class FriendNPC : Identity, IInteractable
             // ลบของจาก Inventory และมือ
             player.RemoveItem();
 
-            // ทำเครื่องหมาย NPC ว่าส่งของแล้ว
+            // ทำเครื่องหมายว่าส่งของสำเร็จแล้ว
             isCompleted = true;
 
-            // แจ้ง QuestManager
-            if (QuestManager.Instance != null)
-            {
-                QuestManager.Instance.ReportCorrectDelivery();
-            }
-
             Debug.Log(
-                "ส่ง " + deliveredItemName +
+                "ส่ง " + item.itemName +
                 " ให้ " + npcName + " สำเร็จ!"
             );
         }
         else
         {
-            // ส่งผิด NPC
+            // ส่งของผิด NPC หรือผิดไอเทม
             GameManger.Instance.LoseExperience(wrongExp);
 
-            // ลบไอเทมตามระบบเดิมของเกม
+            // ลบไอเทมตามระบบเดิม
             player.RemoveItem();
 
             if (QuestManager.Instance != null)
@@ -76,7 +105,7 @@ public class FriendNPC : Identity, IInteractable
                 QuestManager.Instance.ReportWrongDelivery();
             }
 
-            Debug.Log("ส่งของผิดคน!");
+            Debug.Log("ส่งของผิดคนหรือผิดไอเทม!");
         }
     }
 }

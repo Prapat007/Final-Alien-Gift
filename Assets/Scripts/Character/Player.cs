@@ -117,6 +117,10 @@ public class Player : Character
             ForMap();
 
         }
+        if (Input.GetKeyDown(KeyCode.R))
+        {
+            ForQuest();
+        }
     }
 
     public void Movement(Vector3 moveDirection)
@@ -466,7 +470,21 @@ public class Player : Character
         mapPanel.SetActive(false);
         mapOpen = false;
     }
+    public void ForQuest()
+    {
+        questOpen = !questOpen;
+        if (questOpen)
+        {
+            questPanal.SetActive(true);
+            Debug.Log($"Open");
+        }
+        else
+        {
+            questPanal.SetActive(false);
+            Debug.Log("Close");
+        }
 
+    }
     public void OpenQuest()
     {
         questPanal.SetActive(true);

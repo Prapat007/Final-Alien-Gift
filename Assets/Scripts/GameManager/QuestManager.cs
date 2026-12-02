@@ -21,8 +21,8 @@ public class QuestManager : MonoBehaviour
 
     [Header("Quest Objectives")]
     [SerializeField]
-    private List<QuestObjective> objectives
-        = new List<QuestObjective>();
+    private List<QuestObjective> objectives =
+        new List<QuestObjective>();
 
     [Header("Quest UI")]
     [SerializeField] private GameObject questPanel;
@@ -64,35 +64,50 @@ public class QuestManager : MonoBehaviour
         UpdateStarImages(0);
     }
 
-    // เรียกเมื่อส่งของถูกต้อง
-    public void ReportCorrectDelivery(string npcID, string itemName)
+    // ส่งของถูกต้อง
+    public bool ReportCorrectDelivery(
+        string npcID,
+        string itemName)
     {
         if (questFinished)
-            return;
+            return false;
 
         foreach (QuestObjective objective in objectives)
         {
+            if (objective == null)
+                continue;
+
             if (objective.completed)
                 continue;
 
+            // ตรวจ NPC และไอเทม
             if (objective.npcID == npcID &&
                 objective.itemName == itemName)
             {
                 objective.completed = true;
 
-                Debug.Log("Quest Complete: " + itemName);
+                Debug.Log(
+                    "Quest Complete: " +
+                    itemName + " -> " +
+                    objective.npcName
+                );
 
                 UpdateQuestUI();
                 CheckQuestComplete();
 
-                return;
+                return true;
             }
         }
 
-        Debug.Log("ของชิ้นนี้ไม่ตรงกับเควส");
+        Debug.Log(
+            "ไม่พบ Quest Objective: " +
+            npcID + " / " + itemName
+        );
+
+        return false;
     }
 
-    // เรียกเมื่อส่งของผิดคนหรือผิดไอเทม
+    // ส่งของผิด
     public void ReportWrongDelivery()
     {
         if (questFinished)
@@ -100,10 +115,13 @@ public class QuestManager : MonoBehaviour
 
         wrongDeliveryCount++;
 
-        Debug.Log("Wrong Delivery: " + wrongDeliveryCount);
+        Debug.Log(
+            "Wrong Delivery: " +
+            wrongDeliveryCount
+        );
     }
 
-    // อัปเดตรายการเควสบน UI
+    // อัปเดตรายการเควส
     private void UpdateQuestUI()
     {
         if (questText == null)
@@ -113,6 +131,9 @@ public class QuestManager : MonoBehaviour
 
         foreach (QuestObjective objective in objectives)
         {
+            if (objective == null)
+                continue;
+
             string status = objective.completed
                 ? "[DONE]"
                 : "[ ]";
@@ -126,7 +147,7 @@ public class QuestManager : MonoBehaviour
         }
     }
 
-    // ตรวจว่าเควสทั้งหมดเสร็จหรือยัง
+    // ตรวจว่าเควสครบหรือยัง
     private void CheckQuestComplete()
     {
         if (questFinished)
@@ -137,6 +158,9 @@ public class QuestManager : MonoBehaviour
 
         foreach (QuestObjective objective in objectives)
         {
+            if (objective == null)
+                return;
+
             if (!objective.completed)
                 return;
         }
@@ -156,10 +180,13 @@ public class QuestManager : MonoBehaviour
 
         UpdateStarImages(stars);
 
-        Debug.Log("Quest Complete! Stars: " + stars);
+        Debug.Log(
+            "Quest Finished! Stars: " +
+            stars
+        );
     }
 
-    // คำนวณคะแนนดาว
+    // คำนวณดาว
     private int CalculateStars()
     {
         if (wrongDeliveryCount == 0)
@@ -171,7 +198,7 @@ public class QuestManager : MonoBehaviour
         return 1;
     }
 
-    // เปลี่ยนรูปดาวตามคะแนน
+    // เปลี่ยนรูปดาว
     private void UpdateStarImages(int stars)
     {
         if (starImages == null)
