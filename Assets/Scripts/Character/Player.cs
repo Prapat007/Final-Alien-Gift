@@ -16,6 +16,7 @@ public class Player : Character
     [SerializeField] private LayerMask interactableLayer;
 
     private CharacterController controller;
+    public Animator animator;
     private Vector3 velocity;
     private bool isGrounded;
 
@@ -47,11 +48,18 @@ public class Player : Character
     [SerializeField] private LayerMask diggableLayer;
     [SerializeField] private float digCheckRadius = 2f;
 
+    [SerializeField] private GameObject mapPanel;
+    private bool mapOpen;
+
     protected override void Start()
     {
         base.Start();
+        mapOpen = false;
 
         controller = GetComponent<CharacterController>();
+        animator = GetComponentInChildren<Animator>();
+        mapPanel.SetActive(false);
+
 
         Debug.Log($"{IdentityName} has entered the game!");
     }
@@ -100,11 +108,18 @@ public class Player : Character
             Interaction();
         }
         HandleToolInput();
+
+        if (Input.GetKeyDown(KeyCode.M))
+        {
+            ForMap();
+
+        }
     }
 
     public void Movement(Vector3 moveDirection)
     {
         controller.Move(moveDirection * movementSpeed * Time.deltaTime);
+        animator.SetFloat("MoveSpeed", moveDirection.magnitude);
     }
 
     public void Turn(Vector3 moveDirection)
@@ -126,6 +141,7 @@ public class Player : Character
         Vector3 currentVelocity = velocity;
         currentVelocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
         velocity = currentVelocity;
+        animator.SetTrigger("Jump");
     }
 
     private void Interaction()
@@ -414,4 +430,30 @@ public class Player : Character
         }
     }
 
+    public void ForMap()
+    {
+        mapOpen = !mapOpen;
+        if (mapOpen)
+        {
+            mapPanel.SetActive(true);
+            Debug.Log($"Open");
+        }
+        else
+        {
+            mapPanel.SetActive(false);
+            Debug.Log("Close");
+        }
+    }
+
+    public void OpenMap()
+    {
+        mapPanel.SetActive(true);
+        mapOpen = true;
+    }
+
+    public void CloseMap()
+    {
+        mapPanel.SetActive(false);
+        mapOpen = false;
+    }
 }

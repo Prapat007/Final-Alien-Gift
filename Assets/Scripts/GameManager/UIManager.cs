@@ -7,6 +7,7 @@ public class UIManager : MonoBehaviour
     [SerializeField] private Inventory inventory;
     [SerializeField] private Image[] slotIcons;
 
+
     public static UIManager Instance { get; private set; }
     void Awake()
     {
@@ -20,6 +21,8 @@ public class UIManager : MonoBehaviour
 
     public void Start()
     {
+
+
         if (inventory == null)
         {
             Debug.LogError("UIManager: ยังไม่ได้ Assign Inventory!");
@@ -58,4 +61,5 @@ public class UIManager : MonoBehaviour
             }
         }
     }
+   
 }
