@@ -1,111 +1,109 @@
-
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class FriendNPC : Identity, IInteractable
 {
-    [Header("NPC Quest Information")]
     [SerializeField] private string friendID;
-    [SerializeField] private string npcName;
-    [SerializeField] private EquipmentSO requiredItem;
 
-    [Header("Experience")]
+    private bool playerNearby = false;
+    private Player nearbyPlayer;
+
+    //    [SerializeField] private int correctExp = 100;
     [SerializeField] private int wrongExp = 20;
 
     private bool isCompleted;
 
-    public string FriendID => friendID;
-    public string NPCName => npcName;
-    public EquipmentSO RequiredItem => requiredItem;
-    public bool IsCompleted => isCompleted;
+    private void OnTriggerEnter(Collider other)
+    {
+        Player player = other.GetComponent<Player>();
+        if (player != null)
+        {
+            nearbyPlayer = player;
+            playerNearby = true;
+            Debug.Log("Player come in");
+        }
+    }
+    private void OnTriggerExit(Collider other)
+    {
+        Player player = other.GetComponent<Player>();
+        if (player != null && player == nearbyPlayer)
+        {
+            nearbyPlayer = null;
+            playerNearby = false;
+            Debug.Log("Player come out");
+
+        }
+
+    }
+    private void Update()
+    {
+        if (playerNearby && Input.GetKeyDown(KeyCode.E))
+        {
+            Use(nearbyPlayer);
+            Debug.Log($"Hold Gift First ");
+
+        }
+    }
 
     public void Use(Player player)
     {
         if (isCompleted || player == null)
             return;
 
-        // ถ้ากำลังถือ Tool อยู่ ไม่ให้ส่งของ
+        // ถ้ากำลังถือ Tool ไม่ให้ส่งของให้ NPC
         if (player.EquippedTool != null)
         {
-            Debug.Log("เก็บ Tool ก่อนส่งของ");
+            Debug.Log("Cannot give Tool to NPC!");
             return;
         }
 
-        // ตรวจสอบไอเทมที่กำลังถือ
-        EquipmentSO item = player.CurrentItem;
+        EquipmentSO Item = player.CurrentItem;
 
-        if (item == null)
+        if (Item == null)
         {
-            Debug.Log("ยังไม่ได้ถือของขวัญ");
+            Debug.Log("Please hold a gift first!");
             return;
         }
 
-        // ตรวจสอบว่าตั้งค่าไอเทมที่ NPC ต้องการหรือยัง
-        if (requiredItem == null)
+        bool correctItem = Item.targetFriendID == CharacterID;
+
+
+        if (correctItem)
         {
-            Debug.LogWarning(
-                "ยังไม่ได้ตั้ง Required Item ของ NPC: " + npcName
-            );
-            return;
-        }
+            // เพิ่ม EXP เมื่อส่งของถูกต้อง
+            GameManger.Instance.GainExperience(Item.rewardExp);
 
-        // ตรวจว่าไอเทมตรงกับ NPC คนนี้หรือไม่
-        bool isCorrectItem =
-            item == requiredItem &&
-            item.targetFriendID == friendID;
-
-        if (isCorrectItem)
-        {
-            // ตรวจว่า QuestManager มีอยู่หรือไม่
-            if (QuestManager.Instance == null)
-            {
-                Debug.LogWarning("ไม่พบ QuestManager");
-                return;
-            }
-
-            // แจ้ง QuestManager พร้อมส่ง NPC ID และชื่อไอเทม
-            bool questAccepted =
-                QuestManager.Instance.ReportCorrectDelivery(
-                    friendID,
-                    item.itemName
-                );
-
-            // ถ้าไม่ตรงกับรายการเควส จะไม่ลบของ
-            if (!questAccepted)
-            {
-                Debug.LogWarning(
-                    "ไอเทมไม่ตรงกับ Quest Objective ของ " + npcName
-                );
-                return;
-            }
-
-            // เพิ่ม EXP
-            GameManger.Instance.GainExperience(item.rewardExp);
-
-            // ลบของจาก Inventory และมือ
+            // ลบของออกจาก Inventory
             player.RemoveItem();
 
-            // ทำเครื่องหมายว่าส่งของสำเร็จแล้ว
+            // ทำเครื่องหมายว่า NPC คนนี้รับของแล้ว
             isCompleted = true;
 
-            Debug.Log(
-                "ส่ง " + item.itemName +
-                " ให้ " + npcName + " สำเร็จ!"
-            );
-        }
-        else
-        {
-            // ส่งของผิด NPC หรือผิดไอเทม
-            GameManger.Instance.LoseExperience(wrongExp);
-
-            // ลบไอเทมตามระบบเดิม
-            player.RemoveItem();
-
+            // นับจำนวนการส่งของที่ถูกต้อง
             if (QuestManager.Instance != null)
             {
-                QuestManager.Instance.ReportWrongDelivery();
+                QuestManager.Instance.ReportCorrectDelivery();
             }
 
-            Debug.Log("ส่งของผิดคนหรือผิดไอเทม!");
+            Debug.Log($"Correct Gift! You get {Item.rewardExp} EXP");
+        }
+
+        else
+        {
+            // ลด EXP เมื่อส่งของผิด
+            GameManger.Instance.LoseExperience(wrongExp);
+            if (QuestManager.Instance != null)
+            {
+                QuestManager.Instance.ReportCorrectDelivery();
+            }
+            // ลบของออกจาก Inventory
+            player.RemoveItem();
+
+            Debug.Log($"Wrong Gift! You lose {wrongExp} EXP");
         }
     }
+
+
 }
+

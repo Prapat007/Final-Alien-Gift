@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2afd016d9791064dbf6b19babfac8ae, type: 3}
   m_Name: Gift
   m_EditorClassIdentifier: Assembly-CSharp::EquipmentSO
-  itemID: 
-  itemName: 
+  itemID: 001
+  itemName: Gift
   description: 
-  icon: {fileID: 0}
-  itemPrefab: {fileID: 0}
+  icon: {fileID: 21300000, guid: ead59fc96b3016f4ebed1bfa688872ec, type: 3}
+  itemPrefab: {fileID: 919132149155446097, guid: 103b52543f5e3e340bc7a99e699ae6c3, type: 3}
   targetFriendID: Puppet
-  rewardExp: 0
+  rewardExp: 50
   slot: 4

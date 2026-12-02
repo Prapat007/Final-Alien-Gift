@@ -10,13 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a2afd016d9791064dbf6b19babfac8ae, type: 3}
-  m_Name: Mushroom 2
+  m_Name: Posion
   m_EditorClassIdentifier: Assembly-CSharp::EquipmentSO
-  itemID: 003
-  itemName: Mushroom3
+  itemID: 
+  itemName: 
   description: 
-  icon: {fileID: 0}
-  itemPrefab: {fileID: 919132149155446097, guid: 30876dca5012aab4c89f8295a141f8fc, type: 3}
-  targetFriendID: ChaWitch
-  rewardExp: 10
-  slot: 3
+  icon: {fileID: -4690333387963688304, guid: 6b24db4408122b546850e5146bd2d31b, type: 3}
+  itemPrefab: {fileID: 5395368772209431902, guid: bbe7b0505785aee4391fe1f76bc25c6a, type: 3}
+  targetFriendID: Mole
+  rewardExp: 50
+  slot: 2
