@@ -380,6 +380,13 @@ public class Player : Character
             // Fishing Rod
             // =========================
 
+            if (equippedItem == null)
+                return;
+
+            // =========================
+            // Fishing Rod
+            // =========================
+
             if (equippedItem.slot == ToolSlot.FishingRod)
             {
                 Collider[] hits = Physics.OverlapSphere(

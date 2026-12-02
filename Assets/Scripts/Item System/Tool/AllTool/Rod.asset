@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4576e2a7e96e86c44be04d7e39273724, type: 3}
+  m_Name: Rod
+  m_EditorClassIdentifier: Assembly-CSharp::ToolSO
+  itemID: 001
+  itemName: Rod
+  description: 
+  icon: {fileID: 21300000, guid: ebbf609f578ff1d499c7a763f8ee9060, type: 3}
+  itemPrefab: {fileID: 3157868616958698712, guid: cf1fcb28e1a45694196b6e4282bd42f4, type: 3}
+  slot: 0
