@@ -51,6 +51,9 @@ public class Player : Character
     [SerializeField] private GameObject mapPanel;
     private bool mapOpen;
 
+    [SerializeField] private GameObject QuestPanal;
+    private bool questOpen;
+
     protected override void Start()
     {
         base.Start();
@@ -463,4 +466,6 @@ public class Player : Character
         mapPanel.SetActive(false);
         mapOpen = false;
     }
+
+   
 }
