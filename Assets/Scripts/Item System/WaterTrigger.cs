@@ -1,16 +1,27 @@
+
 using UnityEngine;
 
 public class WaterTrigger : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void OnTriggerEnter(Collider other)
     {
-        
+        Player player = other.GetComponent<Player>();
+
+        if (player != null)
+        {
+            player.SetNearWater(true);
+            Debug.Log("Player เข้าใกล้น้ำแล้ว");
+        }
     }
 
-    // Update is called once per frame
-    void Update()
+    private void OnTriggerExit(Collider other)
     {
-        
+        Player player = other.GetComponent<Player>();
+
+        if (player != null)
+        {
+            player.SetNearWater(false);
+            Debug.Log("Player ออกจากน้ำแล้ว");
+        }
     }
 }
